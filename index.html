@@ -66,6 +66,7 @@ nav .links a[aria-current=true]::before{content:"";width:6px;height:6px;border-r
 .mark b{position:relative;display:inline-block;width:.62em;height:.86em;border-radius:999px;background:var(--orange);margin-left:3px}
 .mark b::before,.mark b::after{content:"";position:absolute;left:50%;top:50%;width:.36em;height:.1em;border-radius:1px;background:var(--cream);transform:translate(-50%,-50%)}
 .mark b::after{transform:translate(-50%,-50%) rotate(90deg)}
+.menubtn,nav .links a.m-only{display:none}
 nav .pill{justify-self:end;min-height:44px;border-color:var(--cream);font-size:15px}
 nav .pill i{width:44px}
 
@@ -147,7 +148,7 @@ nav .pill i{width:44px}
 .panel{border-radius:14px;color:var(--deep);background:var(--c);overflow:hidden}
 .panel>button{width:100%;display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 44px;gap:20px;align-items:center;padding:16px 20px;min-height:72px;text-align:left}
 .panel .cat{font-size:14px;font-weight:600}
-.panel .t{font-family:var(--display);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:clamp(22px,2.6vw,34px);line-height:1}
+.panel .t{text-wrap:balance;font-family:var(--display);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:clamp(22px,2.6vw,34px);line-height:1}
 .panel .tg{width:36px;height:36px;border-radius:50%;background:var(--deep);color:var(--c);display:grid;place-items:center;font-size:22px;font-weight:700;transition:transform .3s ease;justify-self:end}
 .panel>button[aria-expanded=true] .tg{transform:rotate(45deg)}
 .panel>button:hover .t{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
@@ -180,12 +181,13 @@ pre{margin:0;padding:20px;font:13.5px/1.7 var(--mono);color:#e7efe5;tab-size:2}
 
 /* systems */
 .systems{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.sys{text-align:left;border-radius:14px;padding:22px;display:grid;gap:10px;align-content:start;border:2px solid var(--ink);background:var(--paper);transition:transform .2s,background-color .2s,color .2s}
+.sys{text-align:left;border-radius:14px;padding:22px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:10px;border:2px solid var(--ink);background:var(--paper);transition:transform .2s,background-color .2s,color .2s}
 .sys:hover{transform:translateY(-4px) rotate(-.6deg)}
 .sys[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--cream)}
 .sys .h{font-family:var(--display);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:30px;line-height:1}
 .sys .who{font-size:14px;opacity:.75}
-.sys .l{display:grid;gap:2px;font-size:15px;font-weight:600}
+.sys .l{display:flex;flex-direction:column;gap:2px;font-size:15px;font-weight:600}
+.sys .h,.sys .who{display:block}
 .sys .go{justify-self:start;font-size:13px;font-weight:700;background:var(--yellow);color:var(--deep);border-radius:999px;padding:4px 12px;margin-top:4px}
 .sysinfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
 .sysinfo div{border-radius:14px;padding:22px;display:grid;gap:10px;align-content:start;background:var(--c);color:var(--deep)}
@@ -213,8 +215,8 @@ pre{margin:0;padding:20px;font:13.5px/1.7 var(--mono);color:#e7efe5;tab-size:2}
 .contact ul{margin:36px auto 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .contact li{border:2px solid var(--cream);border-radius:999px;padding:10px 18px;font-weight:600}
 .contact p{margin-top:26px;opacity:.8}
-.who{margin-top:44px;display:grid;justify-items:center;gap:14px}
-.who .name{margin:0;opacity:1;font-family:var(--display);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:clamp(30px,4vw,48px);line-height:1;color:var(--lime)}
+.me{margin-top:44px;display:grid;justify-items:center;gap:14px}
+.me .name{margin:0;opacity:1;font-family:var(--display);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:clamp(30px,4vw,48px);line-height:1;color:var(--lime)}
 .mail{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
 .mail a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--cream);color:var(--deep);font-weight:700;font-size:clamp(16px,2vw,19px);text-decoration:none;overflow-wrap:anywhere;user-select:all}
 .mail a:hover{background:var(--yellow)}
@@ -247,6 +249,35 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwe
   .split{grid-template-columns:minmax(0,1fr)}
   .browser{box-shadow:6px 6px 0 var(--green)}
 }
+
+/* phone layout */
+@media(max-width:760px){
+  html{scroll-padding-top:76px}
+  nav{position:sticky;top:0}
+  nav .in{grid-template-columns:1fr auto;min-height:64px}
+  nav .pill{display:none}
+  .menubtn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--cream);font-weight:700;font-size:15px}
+  .menubtn i{width:18px;height:12px;position:relative;border-block:2px solid currentColor;transition:border-color .2s}
+  .menubtn i::after{content:"";position:absolute;left:0;right:0;top:3px;height:2px;background:currentColor;transition:transform .2s}
+  nav.open .menubtn i{display:none}
+  nav.open .menubtn span::after{content:" ×";font-size:18px}
+  nav .links{display:none;grid-column:1 / -1;grid-row:2;flex-direction:column;gap:0;padding:0 0 14px;font-size:22px}
+  nav.open .links{display:flex}
+  nav .links a{opacity:1;min-height:52px;border-top:1px solid rgba(248,242,221,.18);font-family:var(--display);font-stretch:75%;font-weight:800}
+  nav .links a.m-only{display:inline-flex;color:var(--yellow)}
+  .filters,.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * max(4vw,16px));padding-inline:max(4vw,16px);padding-bottom:4px}
+  .filters::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
+  .filters button,.tabs button{flex:none}
+  .spot{width:36px;height:36px;margin:-18px 0 0 -18px}
+  .spot::before,.spot::after{width:14px;height:14px;border-width:2px}
+  pre{font-size:12.5px;padding:16px}
+  .panel>button{padding:14px 16px}
+  .pbody{padding:0 16px 20px}
+  .pbody .d{font-size:18px}
+  .ticker li{font-size:26px;padding:12px 16px;gap:32px}
+  .caps li{font-size:14px;padding:7px 14px}
+  .browser{border-radius:10px}
+}
 @media(max-width:520px){
   .systems,.steps{grid-template-columns:minmax(0,1fr)}
   .step:nth-child(n){transform:none}
@@ -276,13 +307,15 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwe
 <nav>
   <div class="in">
     <a class="mark" href="#top" aria-label="Custom Shopify builds, back to top">Shopify<b aria-hidden="true"></b></a>
-    <div class="links">
+    <div class="links" id="navlinks">
       <a href="#reference">Reference</a>
       <a href="#builds">Builds</a>
       <a href="#code">Code</a>
       <a href="#integrations">SAP &amp; PIM</a>
       <a href="#process">Process</a>
+      <a href="#contact" class="m-only">Contact</a>
     </div>
+    <button class="menubtn" id="menubtn" aria-expanded="false" aria-controls="navlinks"><span>Menu</span><i aria-hidden="true"></i></button>
     <a class="pill" href="#contact"><span>Contact</span><i aria-hidden="true">→</i></a>
   </div>
 </nav>
@@ -429,7 +462,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwe
       <li>Leave with a fixed-scope plan</li>
     </ul>
     <p>Start with a discovery workshop.</p>
-    <div class="who">
+    <div class="me">
       <p class="name">Sushant Mishra</p>
       <div class="mail">
         <a href="mailto:sushantmishra9599@gmail.com">sushantmishra9599@gmail.com</a>
@@ -524,7 +557,7 @@ h1.innerHTML = h1.textContent.split(' ').map((w, i) => '<span class="w" style="-
 
 /* ---------- builds data (used by stickers too) ---------- */
 const builds = [
-  {c:'Checkout', t:'Bundles and buy-X-get-Y', d:'Tiered bundles, buy 2 get 1, spend-and-save and stacking rules the built-in discounts cannot express.', k:['Discount Functions','Rust or JS to Wasm','Metafield settings'], h:'A Discount Function reads the cart, finds the qualifying lines and returns the discounts. Thresholds live in metafields, so marketing changes them without a deploy.'},
+  {c:'Checkout', t:'Bundles and buy X, get Y', d:'Tiered bundles, buy 2 get 1, spend-and-save and stacking rules the built-in discounts cannot express.', k:['Discount Functions','Rust or JS to Wasm','Metafield settings'], h:'A Discount Function reads the cart, finds the qualifying lines and returns the discounts. Thresholds live in metafields, so marketing changes them without a deploy.'},
   {c:'Checkout', t:'Automatic gifts and samples', d:'Add a free gift, sample or gift wrap when the cart meets a rule, and remove it when it no longer does.', k:['Cart Transform','Metafields'], h:'The function adds the gift line at zero price when the rule is met and removes it when the cart falls below the threshold.'},
   {c:'Checkout', t:'Custom checkout steps', d:'Gift messages, delivery dates, upsells, PO numbers and loyalty points inside Shopify checkout.', k:['Checkout UI extensions','Cart attributes'], h:'Extension blocks are placed with the checkout editor. Values are saved to the order and passed on to SAP.'},
   {c:'Checkout', t:'Shipping and payment rules', d:'Hide express for oversized items, block PO boxes, offer invoice terms only to approved companies.', k:['Delivery customization','Payment customization','Cart validation'], h:'Functions run on every checkout and hide, rename or reorder options based on cart contents, address and the buyer’s company.'},
@@ -604,7 +637,7 @@ $('tickbtn').addEventListener('click', () => {
 
 /* ---------- reference hotspots ---------- */
 const spots = [
-  {x:95.7, y:2.5, t:'Regional expansion stores', d:'The country picker moves shoppers between separate US, Canada, Europe, UK and Australia stores, each with its own currency and languages.'},
+  {x:94.5, y:2.5, t:'Regional expansion stores', d:'The country picker moves shoppers between separate US, Canada, Europe, UK and Australia stores, each with its own currency and languages.'},
   {x:10, y:8.75, t:'Scheduled theme launch', d:'The holiday sale theme went live on a set date for Cyber Week, swapped in without downtime.'},
   {x:76.7, y:8.75, t:'Predictive search', d:'Search suggests products as you type, across a catalogue of hundreds of variants.'},
   {x:50, y:65.4, t:'Merchandised sections', d:'Banners and gift guides are theme sections the marketing team edits without a developer.'},
@@ -689,6 +722,13 @@ const steps = [
 ];
 $('steps').innerHTML = steps.map(s => '<div class="step"><h3>' + esc(s.t) + '</h3><p>' + esc(s.p) + '</p><span class="out">' + esc(s.o) + '</span></div>').join('');
 
+/* ---------- mobile menu ---------- */
+const nav = document.querySelector('nav');
+const setMenu = on => { nav.classList.toggle('open', on); $('menubtn').setAttribute('aria-expanded', on); $('menubtn').firstElementChild.textContent = on ? 'Close' : 'Menu'; };
+$('menubtn').addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+$('navlinks').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); $('menubtn').focus(); } });
+
 /* ---------- copy email ---------- */
 $('copymail').addEventListener('click', () => {
   const t = 'sushantmishra9599@gmail.com';
@@ -706,7 +746,7 @@ const navLinks = [...document.querySelectorAll('nav .links a')];
 const navObs = new IntersectionObserver(es => es.forEach(en => {
   if (en.isIntersecting) navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id));
 }), {rootMargin:'-45% 0px -50% 0px'});
-['reference','builds','code','integrations','process'].forEach(id => navObs.observe($(id)));
+['reference','builds','code','integrations','process','contact'].forEach(id => navObs.observe($(id)));
 }
 </script>
 </body>
