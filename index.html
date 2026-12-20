@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Custom Shopify builds</title>
-<meta name="claude:search" content="A bold, playful portfolio page for custom Shopify Plus implementation work. Visitors drag sticker tags around a giant headline, explore a ridge.com reference screenshot with hotspots, open colourful build panels, read code samples and click an SAP and PIM data map. Forest green and cream with orange, yellow and lime accents, like a creative agency website.">
+<meta name="claude:search" content="A bold, playful portfolio page for custom Shopify Plus implementation work. Visitors drag sticker tags around a giant headline, explore a ridge.com reference screenshot with hotspots, open colourful build panels, read code samples and click an SAP and PIM data map. Forest green and cream with orange, yellow and lime accents, like a creative agency website. Ends with the developer's name and email.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -213,6 +213,13 @@ pre{margin:0;padding:20px;font:13.5px/1.7 var(--mono);color:#e7efe5;tab-size:2}
 .contact ul{margin:36px auto 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .contact li{border:2px solid var(--cream);border-radius:999px;padding:10px 18px;font-weight:600}
 .contact p{margin-top:26px;opacity:.8}
+.who{margin-top:44px;display:grid;justify-items:center;gap:14px}
+.who .name{margin:0;opacity:1;font-family:var(--display);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:clamp(30px,4vw,48px);line-height:1;color:var(--lime)}
+.mail{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+.mail a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--cream);color:var(--deep);font-weight:700;font-size:clamp(16px,2vw,19px);text-decoration:none;overflow-wrap:anywhere;user-select:all}
+.mail a:hover{background:var(--yellow)}
+.mail button{min-height:48px;padding:0 18px;border-radius:12px;background:var(--orange);color:var(--deep);font-weight:700}
+.mail button:active{transform:scale(.97)}
 footer{background:var(--deep);color:var(--cream);padding-block:28px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
 footer .big{font-family:var(--display);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(56px,15vw,220px);line-height:.8;text-align:center;letter-spacing:-.02em;color:var(--green);-webkit-text-stroke:2px var(--cream);color:transparent}
 footer .row{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;margin-top:22px;font-size:14px;opacity:.8}
@@ -276,7 +283,7 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwe
       <a href="#integrations">SAP &amp; PIM</a>
       <a href="#process">Process</a>
     </div>
-    <a class="pill" href="#contact"><span>Discovery</span><i aria-hidden="true">→</i></a>
+    <a class="pill" href="#contact"><span>Contact</span><i aria-hidden="true">→</i></a>
   </div>
 </nav>
 
@@ -422,12 +429,19 @@ footer .row{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betwe
       <li>Leave with a fixed-scope plan</li>
     </ul>
     <p>Start with a discovery workshop.</p>
+    <div class="who">
+      <p class="name">Sushant Mishra</p>
+      <div class="mail">
+        <a href="mailto:sushantmishra9599@gmail.com">sushantmishra9599@gmail.com</a>
+        <button id="copymail">Copy email</button>
+      </div>
+    </div>
   </div>
 </section>
 
 <footer>
   <div class="big" aria-hidden="true">Shopify+</div>
-  <div class="row"><span>Custom Shopify builds</span><span>Functions · Checkout extensions · Hydrogen · B2B · SAP · PIM</span></div>
+  <div class="row"><span>Sushant Mishra · sushantmishra9599@gmail.com</span><span>Functions · Checkout extensions · Hydrogen · B2B · SAP · PIM</span></div>
 </footer>
 
 <script type="text/plain" id="src-discount">// Buy 2, get 1 free on power banks (simplified)
@@ -674,6 +688,18 @@ const steps = [
   {t:'Launch', p:'A scheduled go-live, monitoring of every sync and a support retainer.', o:'Live store and runbook'}
 ];
 $('steps').innerHTML = steps.map(s => '<div class="step"><h3>' + esc(s.t) + '</h3><p>' + esc(s.p) + '</p><span class="out">' + esc(s.o) + '</span></div>').join('');
+
+/* ---------- copy email ---------- */
+$('copymail').addEventListener('click', () => {
+  const t = 'sushantmishra9599@gmail.com';
+  const fallback = () => {
+    const r = document.createRange(); r.selectNodeContents(document.querySelector('.mail a'));
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    $('copymail').textContent = 'Selected, press Copy';
+  };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => { $('copymail').textContent = 'Copied'; }, fallback);
+  else fallback();
+});
 
 /* ---------- nav highlight ---------- */
 const navLinks = [...document.querySelectorAll('nav .links a')];
