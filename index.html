@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Custom Shopify builds</title>
+<meta name="claude:search" content="A bold, playful portfolio page for custom Shopify Plus implementation work. Visitors drag sticker tags around a giant headline, explore a ridge.com reference screenshot with hotspots, open colourful build panels, read code samples and click an SAP and PIM data map. Forest green and cream with orange, yellow and lime accents, like a creative agency website.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500;62..125,800;62..125,900&family=Urbanist:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Agency poster: forest green fields, cream paper, sticker colours; giant condensed type */
+:root{color-scheme:light dark;
+  --green:#1f4a37;
+  --deep:#06210f;
+  --paper:light-dark(#f8f2dd,#0c2117);
+  --paper2:light-dark(#efe7cc,#12301f);
+  --ink:light-dark(#06210f,#f8f2dd);
+  --mute:light-dark(#4a5a4f,#b9c4b5);
+  --line:light-dark(rgba(6,33,15,.14),rgba(248,242,221,.16));
+  --cream:#f8f2dd;
+  --orange:#e5562b;
+  --yellow:#f7d63a;
+  --lime:#b8ef3a;
+  --p1:light-dark(#f4e08a,#e9cf55);
+  --p2:light-dark(#dcf2a8,#c4e57a);
+  --p3:light-dark(#f6c3ad,#eba68a);
+  --p4:light-dark(#e9e1c6,#d8ceaf);
+  --display:"Archivo","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --sans:"Urbanist",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --paper-tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--paper) var(--paper-tex);color:var(--ink);font:17px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-family:var(--display);font-stretch:75%;font-weight:900;text-transform:uppercase;line-height:.92;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:clamp(40px,6.2vw,88px)}
+h3{font-size:clamp(24px,2.4vw,32px);line-height:1}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.band{padding-block:clamp(64px,9vw,128px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1280px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.skip{position:absolute;left:16px;top:-60px;z-index:20;background:var(--orange);color:var(--deep);padding:10px 14px;border-radius:999px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.label{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--orange)}
+.pill{display:inline-flex;align-items:center;gap:0;min-height:48px;border-radius:12px;border:2px solid var(--deep);background:var(--cream);color:var(--deep);font-weight:700;text-decoration:none;overflow:hidden;transition:transform .15s ease}
+.pill span{padding:0 18px}
+.pill i{align-self:stretch;width:48px;display:grid;place-items:center;background:var(--orange);font-style:normal;font-size:20px;transition:width .25s ease}
+.pill:hover i{width:60px}
+.pill:active{transform:scale(.97)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--green);color:var(--cream);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+nav .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px 24px;min-height:76px}
+nav .links{display:flex;gap:4px 22px;flex-wrap:wrap;font-size:14px;font-weight:600;text-transform:uppercase}
+nav .links a{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:none;opacity:.8}
+nav .links a:hover,nav .links a[aria-current=true]{opacity:1}
+nav .links a[aria-current=true]::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.mark{font-family:var(--display);font-stretch:75%;font-weight:900;font-size:28px;text-transform:uppercase;text-decoration:none;letter-spacing:-.01em;display:inline-flex;align-items:center;gap:2px}
+.mark b{position:relative;display:inline-block;width:.62em;height:.86em;border-radius:999px;background:var(--orange);margin-left:3px}
+.mark b::before,.mark b::after{content:"";position:absolute;left:50%;top:50%;width:.36em;height:.1em;border-radius:1px;background:var(--cream);transform:translate(-50%,-50%)}
+.mark b::after{transform:translate(-50%,-50%) rotate(90deg)}
+nav .pill{justify-self:end;min-height:44px;border-color:var(--cream);font-size:15px}
+nav .pill i{width:44px}
+
+/* hero */
+.hero{background:var(--green) var(--paper-tex);color:var(--cream);padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(40px,5vw,64px)}
+.hero .kicker{text-align:center;font-weight:600;font-size:15px}
+.hero .kicker b{color:var(--lime);font-weight:600}
+.stage{position:relative;max-width:1100px;margin:18px auto 0}
+.hero h1{text-align:center;font-size:clamp(52px,10.4vw,150px);line-height:.86;color:var(--cream)}
+.hero h1 .w{display:inline-block}
+.stickers{position:absolute;inset:0;pointer-events:none}
+.stk{position:absolute;pointer-events:auto;touch-action:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:12px;font-weight:700;font-size:clamp(14px,1.3vw,17px);text-transform:uppercase;color:var(--deep);box-shadow:0 10px 24px -12px rgba(0,0,0,.55);cursor:grab;user-select:none;transition:box-shadow .2s}
+.stk:active{cursor:grabbing;box-shadow:0 18px 34px -12px rgba(0,0,0,.6)}
+.stk svg{position:absolute;width:22px;height:22px}
+.stk.a{background:var(--yellow);left:86%;top:26%}.stk.a svg{left:-16px;top:-14px}
+.stk.b{background:var(--orange);left:-4%;top:58%}.stk.b svg{right:-16px;top:-14px;transform:scaleX(-1)}
+.stk.c{background:var(--lime);left:83%;top:80%}.stk.c svg{left:-16px;bottom:-12px;transform:scaleY(-1)}
+.stk.d{background:var(--cream);left:0%;top:2%}.stk.d svg{right:-16px;bottom:-12px;transform:scale(-1,-1)}
+.stk svg path{fill:currentColor}
+.stk.a svg{color:var(--yellow)}.stk.b svg{color:var(--orange)}.stk.c svg{color:var(--lime)}.stk.d svg{color:var(--cream)}
+.hint{text-align:center;font-size:13px;opacity:.7;margin-top:22px}
+.hero-foot{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:24px;align-items:end;margin-top:clamp(32px,5vw,64px)}
+.hero-foot p{max-width:24em;font-size:17px}
+.refcard{display:flex;align-items:center;gap:14px;background:var(--lime);color:var(--deep);border-radius:12px;padding:10px 10px 10px 16px;text-decoration:none;transition:transform .2s ease}
+.refcard:hover{transform:rotate(-2deg) scale(1.03)}
+.refcard small{display:block;font-size:13px;font-weight:600}
+.refcard b{font-size:17px}
+.refcard img{width:84px;height:52px;object-fit:cover;object-position:top;border-radius:7px;border:2px solid var(--deep)}
+.badge{justify-self:end;width:124px;height:124px;display:grid;place-items:center;position:relative;text-decoration:none}
+.badge svg{position:absolute;inset:0;width:100%;height:100%}
+.badge text{font:700 11.5px var(--sans);letter-spacing:.14em;fill:var(--cream);text-transform:uppercase}
+.badge span{width:52px;height:52px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:var(--deep);font-size:22px;font-weight:700;transition:transform .25s}
+.badge:hover span{transform:rotate(45deg)}
+
+/* marquee */
+.ticker{background:var(--paper);border-block:2px solid var(--ink);display:flex;align-items:center;overflow:hidden}
+.ticker .track{display:flex;gap:0;white-space:nowrap;flex:1;overflow:hidden}
+.ticker ul{display:flex;margin:0;padding:0;list-style:none;flex:none}
+.ticker li{font-family:var(--display);font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:clamp(26px,3.2vw,40px);padding:14px 22px;display:flex;align-items:center;gap:44px}
+.ticker li::after{content:"✳";color:var(--orange);font-size:.7em}
+.ticker button{flex:none;min-height:44px;margin:0 max(4vw,16px) 0 12px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);font-weight:700;font-size:14px}
+.ticker button:hover{background:var(--ink);color:var(--paper)}
+
+/* reference */
+.split{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;margin-bottom:36px}
+.split p{color:var(--mute);max-width:30em;margin-top:18px}
+.browser{border-radius:14px;overflow:hidden;border:2px solid var(--ink);background:var(--paper);box-shadow:12px 12px 0 var(--green)}
+.bar{display:flex;align-items:center;gap:14px;height:42px;padding:0 16px;border-bottom:2px solid var(--ink);background:var(--yellow);color:var(--deep)}
+.dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;border:2px solid var(--deep)}
+.dots i:first-child{background:var(--orange)}
+.url{flex:1;max-width:340px;margin:0 auto;text-align:center;font-size:14px;font-weight:600;background:var(--cream);border:2px solid var(--deep);border-radius:999px;padding:2px 12px}
+.shot{position:relative}
+.shot img{display:block;width:100%;height:auto}
+.spot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;display:grid;place-items:center}
+.spot::before{content:"";width:20px;height:20px;border-radius:50%;background:var(--orange);border:3px solid var(--cream);box-shadow:0 2px 8px rgba(0,0,0,.4);transition:transform .2s}
+.spot::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;border:3px solid var(--orange);opacity:0}
+.spot:hover::before{transform:scale(1.25)}
+.spot[aria-pressed=true]::before{background:var(--lime);transform:scale(1.3)}
+.refbody{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 48px;margin-top:44px;align-items:start}
+.spotcard{background:var(--green);color:var(--cream);border-radius:14px;padding:24px 26px;display:grid;gap:10px;min-height:170px}
+.spotcard small{font-weight:600;color:var(--lime)}
+.spotcard h3{color:var(--cream)}
+.spotnav{display:flex;gap:8px;margin-top:6px}
+.spotnav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--cream);font-size:18px;transition:background-color .15s,color .15s}
+.spotnav button:hover{background:var(--cream);color:var(--deep)}
+.caps{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.caps li{border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+.refbody .small{font-size:14px;color:var(--mute);margin-top:14px}
+
+/* builds */
+.builds{background:var(--paper2) var(--paper-tex)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);font-weight:700;font-size:15px;transition:background-color .15s,color .15s,transform .15s}
+.filters button:hover{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.filters button:active{transform:scale(.96)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.filters sup{margin-left:4px;font-size:11px}
+#grid{display:grid;gap:12px}
+.panel{border-radius:14px;color:var(--deep);background:var(--c);overflow:hidden}
+.panel>button{width:100%;display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 44px;gap:20px;align-items:center;padding:16px 20px;min-height:72px;text-align:left}
+.panel .cat{font-size:14px;font-weight:600}
+.panel .t{font-family:var(--display);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:clamp(22px,2.6vw,34px);line-height:1}
+.panel .tg{width:36px;height:36px;border-radius:50%;background:var(--deep);color:var(--c);display:grid;place-items:center;font-size:22px;font-weight:700;transition:transform .3s ease;justify-self:end}
+.panel>button[aria-expanded=true] .tg{transform:rotate(45deg)}
+.panel>button:hover .t{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.pbody{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1.4fr) minmax(0,1fr);gap:20px;padding:0 20px 24px}
+.pbody .d{grid-column:2;font-size:20px;line-height:1.4;font-weight:600}
+.pbody .h{grid-column:2;font-size:17px}
+.pbody ul{grid-column:3;grid-row:1 / span 2;margin:0;padding:0;list-style:none;display:grid;gap:6px;align-content:start;font-weight:600}
+.pbody li::before{content:"+ "}
+.pbody a{grid-column:3;justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;text-decoration:none}
+.pbody a i{width:30px;height:30px;border-radius:7px;background:var(--deep);color:var(--c);display:grid;place-items:center;font-style:normal}
+
+/* code */
+.code{background:var(--deep) var(--paper-tex);color:var(--cream)}
+.code .split p{color:#b9c4b5}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--cream);font-weight:700;transition:background-color .15s,color .15s}
+.tabs button:hover{background:rgba(248,242,221,.12)}
+.tabs button[aria-selected=true]{background:var(--lime);border-color:var(--lime);color:var(--deep)}
+.codebox{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px}
+.pane{border-radius:14px;overflow:hidden;background:#0d2c1a;border:2px solid #2b4a37}
+.pane-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 6px 6px 16px;border-bottom:2px solid #2b4a37;font:13px var(--mono);color:#9fb6a6}
+.pane-bar button{min-height:40px;padding:0 16px;border-radius:999px;background:var(--orange);color:var(--deep);font-weight:700;font-size:14px}
+pre{margin:0;padding:20px;font:13.5px/1.7 var(--mono);color:#e7efe5;tab-size:2}
+.explain{display:grid;gap:14px;align-content:start}
+.explain h3{color:var(--yellow)}
+.explain p{color:#d0dacd}
+.explain ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.explain li{padding-left:22px;position:relative}
+.explain li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:3px;background:var(--lime)}
+
+/* systems */
+.systems{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sys{text-align:left;border-radius:14px;padding:22px;display:grid;gap:10px;align-content:start;border:2px solid var(--ink);background:var(--paper);transition:transform .2s,background-color .2s,color .2s}
+.sys:hover{transform:translateY(-4px) rotate(-.6deg)}
+.sys[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--cream)}
+.sys .h{font-family:var(--display);font-stretch:75%;font-weight:900;text-transform:uppercase;font-size:30px;line-height:1}
+.sys .who{font-size:14px;opacity:.75}
+.sys .l{display:grid;gap:2px;font-size:15px;font-weight:600}
+.sys .go{justify-self:start;font-size:13px;font-weight:700;background:var(--yellow);color:var(--deep);border-radius:999px;padding:4px 12px;margin-top:4px}
+.sysinfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.sysinfo div{border-radius:14px;padding:22px;display:grid;gap:10px;align-content:start;background:var(--c);color:var(--deep)}
+.sysinfo h3{font-size:24px}
+.sysinfo ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-weight:600}
+.sysinfo li::before{content:"+ "}
+.sysinfo .why{font-size:20px;font-weight:700;line-height:1.3}
+
+/* process */
+.process{background:var(--orange) var(--paper-tex);color:var(--deep)}
+.process .split p{color:var(--deep);opacity:.85}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+.step{background:var(--cream);border-radius:14px;padding:22px;display:grid;gap:10px;align-content:start;border:2px solid var(--deep);transition:transform .2s}
+.step:nth-child(even){transform:rotate(1.2deg)}
+.step:nth-child(odd){transform:rotate(-1deg)}
+.step:hover{transform:rotate(0) translateY(-4px)}
+.step h3{font-size:28px}
+.step p{font-size:16px;color:#3a4a3f}
+.step .out{font-weight:700;font-size:15px;background:var(--lime);border-radius:8px;padding:6px 10px;justify-self:start}
+
+/* contact */
+.contact{background:var(--green) var(--paper-tex);color:var(--cream);text-align:center}
+.contact h2{font-size:clamp(48px,9vw,132px);line-height:.86}
+.contact h2 em{font-style:normal;color:var(--yellow)}
+.contact ul{margin:36px auto 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.contact li{border:2px solid var(--cream);border-radius:999px;padding:10px 18px;font-weight:600}
+.contact p{margin-top:26px;opacity:.8}
+footer{background:var(--deep);color:var(--cream);padding-block:28px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+footer .big{font-family:var(--display);font-stretch:62%;font-weight:900;text-transform:uppercase;font-size:clamp(56px,15vw,220px);line-height:.8;text-align:center;letter-spacing:-.02em;color:var(--green);-webkit-text-stroke:2px var(--cream);color:transparent}
+footer .row{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;margin-top:22px;font-size:14px;opacity:.8}
+
+@media(max-width:980px){
+  nav .in{grid-template-columns:1fr auto}
+  nav .links{grid-column:1 / -1;grid-row:2;justify-content:center;padding-bottom:8px}
+  nav{position:static}
+  .refbody,.codebox{grid-template-columns:minmax(0,1fr)}
+  .systems{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sysinfo{grid-template-columns:minmax(0,1fr)}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pbody{grid-template-columns:minmax(0,1fr)}
+  .pbody .d,.pbody .h,.pbody ul,.pbody a{grid-column:1;grid-row:auto}
+  .panel>button{grid-template-columns:minmax(0,1fr) 44px;gap:4px 16px}
+  .panel .cat{grid-column:1}.panel .t{grid-column:1}.panel .tg{grid-column:2;grid-row:1 / span 2}
+}
+@media(max-width:760px){
+  .stickers{position:static;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+  .stk{position:relative;left:auto!important;top:auto!important;transform:none!important;cursor:pointer}
+  .stk svg{display:none}
+  .hint{display:none}
+  .hero-foot{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+  .badge{justify-self:center}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .browser{box-shadow:6px 6px 0 var(--green)}
+}
+@media(max-width:520px){
+  .systems,.steps{grid-template-columns:minmax(0,1fr)}
+  .step:nth-child(n){transform:none}
+  .ticker button{margin-right:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero h1 .w{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 70ms)}
+  @keyframes rise{from{transform:translateY(40%);opacity:.2}}
+  .stk{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.5s + var(--i) * 90ms)}
+  @keyframes pop{from{scale:.4;opacity:.2}}
+  .ticker ul{animation:slide 38s linear infinite}
+  .ticker.paused ul{animation-play-state:paused}
+  @keyframes slide{to{transform:translateX(-100%)}}
+  .badge svg{animation:spin 16s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .spot::after{animation:ping 2.2s ease-out infinite}
+  @keyframes ping{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(2.3);opacity:0}}
+  .pbody:not([hidden]){animation:open .35s ease-out both}
+  @keyframes open{from{opacity:.2;transform:translateY(-6px)}}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.ticker button{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#builds">Skip to the builds</a>
+
+<nav>
+  <div class="in">
+    <a class="mark" href="#top" aria-label="Custom Shopify builds, back to top">Shopify<b aria-hidden="true"></b></a>
+    <div class="links">
+      <a href="#reference">Reference</a>
+      <a href="#builds">Builds</a>
+      <a href="#code">Code</a>
+      <a href="#integrations">SAP &amp; PIM</a>
+      <a href="#process">Process</a>
+    </div>
+    <a class="pill" href="#contact"><span>Discovery</span><i aria-hidden="true">→</i></a>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="in">
+    <p class="kicker"><b>(Shopify Plus)</b> Custom engineering studio</p>
+    <div class="stage">
+      <h1 id="headline">Shopify built around how you sell</h1>
+      <div class="stickers" id="stickers">
+        <button class="stk d" style="--i:0" data-c="Storefront"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l18 8-8 2-3 9z"/></svg>Headless</button>
+        <button class="stk a" style="--i:1" data-c="Checkout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l18 8-8 2-3 9z"/></svg>Checkout rules</button>
+        <button class="stk b" style="--i:2" data-c="Integrations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l18 8-8 2-3 9z"/></svg>SAP sync</button>
+        <button class="stk c" style="--i:3" data-c="B2B"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l18 8-8 2-3 9z"/></svg>B2B portal</button>
+      </div>
+    </div>
+    <p class="hint">Drag the stickers around. Click one to jump to those builds.</p>
+    <div class="hero-foot">
+      <p>We build what a theme or an app cannot: your own checkout rules, storefront features, wholesale flows and live connections to SAP and your PIM.</p>
+      <a class="refcard" href="#reference"><span><small>The standard we build to</small><b>Reference: ridge.com</b></span><img src="ridge.jpg" alt="" width="84" height="52"></a>
+      <a class="badge" href="#builds" aria-label="See the builds">
+        <svg viewBox="0 0 124 124" aria-hidden="true"><defs><path id="circ" d="M62,62 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs><text><textPath href="#circ">Functions · Hydrogen · B2B · SAP · PIM ·</textPath></text></svg>
+        <span aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" id="ticker">
+  <div class="track" aria-label="Technologies we build with">
+    <ul><li>Shopify Functions</li><li>Checkout extensions</li><li>Hydrogen</li><li>Oxygen</li><li>Shopify B2B</li><li>Markets</li><li>SAP S/4HANA</li><li>Akeneo</li><li>Salsify</li><li>Shopify Flow</li></ul>
+    <ul aria-hidden="true"><li>Shopify Functions</li><li>Checkout extensions</li><li>Hydrogen</li><li>Oxygen</li><li>Shopify B2B</li><li>Markets</li><li>SAP S/4HANA</li><li>Akeneo</li><li>Salsify</li><li>Shopify Flow</li></ul>
+  </div>
+  <button id="tickbtn" aria-pressed="false">Pause</button>
+</div>
+
+<section class="band" id="reference">
+  <div class="in">
+    <div class="split">
+      <div>
+        <span class="label">Reference build</span>
+        <h2>The standard we build to</h2>
+        <p>ridge.com is a public Shopify Plus store we benchmark against. Click a dot on the page to see the capability behind it.</p>
+      </div>
+      <a class="pill" href="https://ridge.com" rel="noopener"><span>Visit ridge.com</span><i aria-hidden="true">↗</i></a>
+    </div>
+    <div class="browser">
+      <div class="bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">ridge.com</span></div>
+      <div class="shot">
+        <img src="ridge.jpg" width="1280" height="800" alt="The ridge.com home page: a holiday gift banner with olive power bank, phone and wallet, and Cyber Week offers for wallets, power banks, luggage and rings.">
+        <div id="spots"></div>
+      </div>
+    </div>
+    <div class="refbody">
+      <div class="spotcard" aria-live="polite">
+        <small id="spot-n"></small>
+        <h3 id="spot-t"></h3>
+        <p id="spot-d"></p>
+        <div class="spotnav"><button id="sp-prev" aria-label="Previous capability">←</button><button id="sp-next" aria-label="Next capability">→</button></div>
+      </div>
+      <div>
+        <ul class="caps">
+          <li>Regional expansion stores</li><li>Buy 2 get 1 and bundles</li><li>Auto-added gift bag</li><li>Scheduled Cyber Week theme</li><li>310 wallets, attribute filters</li><li>Server-side tracking</li><li>Email, SMS and reviews</li>
+        </ul>
+        <p class="small">Observed on ridge.com in December 2026 as a reference.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band builds" id="builds">
+  <div class="in">
+    <div class="split">
+      <div>
+        <span class="label">What we build</span>
+        <h2>Custom builds, right here</h2>
+        <p>Each one runs on Shopify’s supported extension points, so it keeps working through platform upgrades.</p>
+      </div>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter builds"></div>
+    <div id="grid"></div>
+  </div>
+</section>
+
+<section class="band code" id="code">
+  <div class="in">
+    <div class="split">
+      <div>
+        <span class="label">Under the hood</span>
+        <h2>What the code looks like</h2>
+        <p>Simplified excerpts of the three pieces in most of our builds. Production versions add tests, logging and settings in the Shopify admin.</p>
+      </div>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="codebox">
+      <div class="pane">
+        <div class="pane-bar"><span id="fname"></span><button id="copy">Copy</button></div>
+        <pre><code id="codeview"></code></pre>
+      </div>
+      <div class="explain" id="explain"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="integrations">
+  <div class="in">
+    <div class="split">
+      <div>
+        <span class="label">Connected</span>
+        <h2>SAP and your PIM, in step</h2>
+        <p>Every type of data has one owner. Pick a system to see what it sends and receives.</p>
+      </div>
+    </div>
+    <div class="systems" id="systems" role="group" aria-label="Systems">
+      <button class="sys" data-s="pim" aria-pressed="false"><span class="h">PIM</span><span class="who">Akeneo, Salsify, Pimcore, inriver</span><span class="l"><span>Descriptions and media</span><span>Specs and attributes</span><span>Translations</span></span><span class="go">See flows</span></button>
+      <button class="sys" data-s="hub" aria-pressed="false"><span class="h">Integration layer</span><span class="who">SAP Integration Suite, MuleSoft, Boomi or custom</span><span class="l"><span>Webhooks and bulk updates</span><span>Retries and alerts</span><span>Sized for peak days</span></span><span class="go">See flows</span></button>
+      <button class="sys" data-s="sap" aria-pressed="true"><span class="h">SAP ERP</span><span class="who">S/4HANA, ECC or Business One</span><span class="l"><span>SKUs and product master</span><span>Prices and B2B terms</span><span>Stock and finance</span></span><span class="go">See flows</span></button>
+      <button class="sys" data-s="shop" aria-pressed="false"><span class="h">Shopify Plus</span><span class="who">One or more regional stores</span><span class="l"><span>Orders and payments</span><span>Customers and B2B</span><span>Refunds and returns</span></span><span class="go">See flows</span></button>
+    </div>
+    <div class="sysinfo" id="sysinfo" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band process" id="process">
+  <div class="in">
+    <div class="split">
+      <div>
+        <span class="label">How it runs</span>
+        <h2>Five steps to live</h2>
+        <p>Each phase ends with something working that you review before the next begins.</p>
+      </div>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="in">
+    <span class="label">Next step</span>
+    <h2>Let’s build it <em>custom</em></h2>
+    <ul>
+      <li>Map your SAP setup and data owners</li>
+      <li>List the checkout rules you need</li>
+      <li>Leave with a fixed-scope plan</li>
+    </ul>
+    <p>Start with a discovery workshop.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="big" aria-hidden="true">Shopify+</div>
+  <div class="row"><span>Custom Shopify builds</span><span>Functions · Checkout extensions · Hydrogen · B2B · SAP · PIM</span></div>
+</footer>
+
+<script type="text/plain" id="src-discount">// Buy 2, get 1 free on power banks (simplified)
+// Runs inside Shopify on every cart change.
+export function run(input) {
+  if (input.cart.buyerIdentity?.purchasingCompany) {
+    return { discounts: [] };          // wholesale uses price lists
+  }
+  const units = input.cart.lines
+    // input query asks: hasAnyTag(tags: ["power-bank"])
+    .filter(l => l.merchandise.product?.hasAnyTag)
+    .flatMap(l => Array(l.quantity).fill(l));
+
+  const free = Math.floor(units.length / 3);
+  if (free === 0) return { discounts: [] };
+
+  units.sort((a, b) =>
+    a.cost.amountPerQuantity.amount - b.cost.amountPerQuantity.amount);
+
+  return {
+    discounts: units.slice(0, free).map(l => ({
+      targets: [{ cartLine: { id: l.id, quantity: 1 } }],
+      value: { percentage: { value: 100 } },
+      message: "Buy 2, get 1 free",
+    })),
+  };
+}</script>
+
+<script type="text/plain" id="src-checkout">// Checkout block: confirm the free gift (simplified)
+import {
+  reactExtension, Banner, useCartLines,
+} from "@shopify/ui-extensions-react/checkout";
+
+export default reactExtension(
+  "purchase.checkout.block.render",
+  () => <GiftNotice />,
+);
+
+function GiftNotice() {
+  const lines = useCartLines();
+  const gift = lines.find(l => l.merchandise.sku === "GIFT-BAG");
+  if (!gift) return null;
+  return (
+    <Banner status="success">
+      Your free gift bag is in this order.
+    </Banner>
+  );
+}</script>
+
+<script type="text/plain" id="src-sap">// Shopify order → SAP sales order (simplified)
+app.post("/webhooks/orders/create", verifyShopifyHmac, async (req, res) => {
+  res.sendStatus(200);                 // answer Shopify fast
+  await queue.add("sap-order", req.body, {
+    attempts: 8, backoff: "exponential", // retry if SAP is busy
+    jobId: req.get("X-Shopify-Webhook-Id"), // no duplicates
+  });
+});
+
+worker("sap-order", async order => {
+  const salesOrder = {
+    SalesOrderType: "OR",
+    SoldToParty: await sapCustomerFor(order.customer),
+    PurchaseOrderByCustomer: order.name,
+    to_Item: order.line_items.map(li => ({
+      Material: li.sku,
+      RequestedQuantity: String(li.quantity),
+    })),
+  };
+  await sap.post("/API_SALES_ORDER_SRV/A_SalesOrder", salesOrder);
+});</script>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- headline words ---------- */
+const h1 = $('headline');
+h1.innerHTML = h1.textContent.split(' ').map((w, i) => '<span class="w" style="--i:' + i + '">' + esc(w) + '</span>').join(' ');
+
+/* ---------- builds data (used by stickers too) ---------- */
+const builds = [
+  {c:'Checkout', t:'Bundles and buy-X-get-Y', d:'Tiered bundles, buy 2 get 1, spend-and-save and stacking rules the built-in discounts cannot express.', k:['Discount Functions','Rust or JS to Wasm','Metafield settings'], h:'A Discount Function reads the cart, finds the qualifying lines and returns the discounts. Thresholds live in metafields, so marketing changes them without a deploy.'},
+  {c:'Checkout', t:'Automatic gifts and samples', d:'Add a free gift, sample or gift wrap when the cart meets a rule, and remove it when it no longer does.', k:['Cart Transform','Metafields'], h:'The function adds the gift line at zero price when the rule is met and removes it when the cart falls below the threshold.'},
+  {c:'Checkout', t:'Custom checkout steps', d:'Gift messages, delivery dates, upsells, PO numbers and loyalty points inside Shopify checkout.', k:['Checkout UI extensions','Cart attributes'], h:'Extension blocks are placed with the checkout editor. Values are saved to the order and passed on to SAP.'},
+  {c:'Checkout', t:'Shipping and payment rules', d:'Hide express for oversized items, block PO boxes, offer invoice terms only to approved companies.', k:['Delivery customization','Payment customization','Cart validation'], h:'Functions run on every checkout and hide, rename or reorder options based on cart contents, address and the buyer’s company.'},
+  {c:'Storefront', t:'Headless storefront', d:'A React storefront for complete design control and speed, hosted on Shopify’s own edge network.', k:['Hydrogen','Oxygen','Storefront API'], h:'A Hydrogen app reads the Storefront API and deploys to Oxygen, with a preview link for every branch so your team reviews before launch.'},
+  {c:'Storefront', t:'Product configurator', d:'Engraving, monograms, kits and made-to-order options with live pricing and preview.', k:['Theme app extension','Line item properties','Metaobjects'], h:'Options are stored as metaobjects. Chosen values travel with the order as line item properties, and add-on prices are applied in the cart.'},
+  {c:'Storefront', t:'Multi-market rollout', d:'Regional stores or Markets with local currency, language, pricing and country-specific search results.', k:['Markets','Expansion stores','Translate & Adapt'], h:'Regional stores share one theme codebase deployed by CI. Markets handles currency, domains and translations.'},
+  {c:'B2B', t:'Wholesale portal', d:'Company accounts, customer price lists, quick order by SKU, quantity rules and Net terms in the same store.', k:['Shopify B2B','Catalogs','Customer account extensions'], h:'Company accounts and catalogs use price lists synced from SAP. Quick order by SKU is built as a customer account extension.'},
+  {c:'Integrations', t:'SAP ERP sync', d:'Orders into SAP within seconds; prices, stock and tracking back into Shopify, with retries and alerts.', k:['Admin GraphQL API','Webhooks','SAP OData'], h:'Webhooks queue each order and workers create it through SAP’s sales order API. Prices and stock return through bulk GraphQL updates.'},
+  {c:'Integrations', t:'PIM content sync', d:'Product copy, media, specs and translations published from the PIM to every store and channel.', k:['Bulk operations','Metafields','Metaobjects'], h:'A publish in the PIM starts a bulk operation that updates products, metafields and translations in one run.'},
+  {c:'Integrations', t:'3PL and order routing', d:'Send each order to the right warehouse or 3PL by stock, region and product type.', k:['Fulfillment orders API','Order routing','Locations'], h:'Routing rules choose the location, a fulfillment service app hands the order to the 3PL, and tracking flows back to the customer.'},
+  {c:'Operations', t:'Custom admin app', d:'Tools your team uses inside the Shopify admin, such as bulk price edits, returns approval or warranty lookup.', k:['Embedded app','Admin UI extensions','Polaris'], h:'An embedded app built with Polaris, plus action buttons placed directly on product and order pages in the admin.'},
+  {c:'Operations', t:'Server-side tracking', d:'Accurate purchase data for Google, Meta and analytics tools without relying on browser cookies alone.', k:['Web Pixels','Customer events','Webhooks'], h:'A custom web pixel captures checkout events and a server sends deduplicated conversions to each ad platform.'},
+  {c:'Operations', t:'Back-office automation', d:'Tag risky orders, alert on failed syncs, route VIP orders and send restock notices automatically.', k:['Shopify Flow','Custom Flow actions'], h:'Our app adds its own Flow triggers and actions, so your team builds new automations without code.'}
+];
+const colors = ['var(--p1)','var(--p2)','var(--p3)','var(--p4)'];
+const cats = ['All', ...new Set(builds.map(b => b.c))];
+const open = new Set([0]);
+let cat = 'All';
+function drawBuilds(){
+  $('filters').innerHTML = cats.map(c => {
+    const n = c === 'All' ? builds.length : builds.filter(b => b.c === c).length;
+    return '<button data-c="' + esc(c) + '" aria-pressed="' + (c === cat) + '">' + esc(c) + '<sup>' + n + '</sup></button>';
+  }).join('');
+  $('grid').innerHTML = builds.filter(b => cat === 'All' || b.c === cat).map(b => {
+    const n = builds.indexOf(b), on = open.has(n);
+    return '<div class="panel" style="--c:' + colors[n % 4] + '"><button data-n="' + n + '" aria-expanded="' + on + '" aria-controls="pb-' + n + '">' +
+      '<span class="cat">+ ' + esc(b.c) + '</span><span class="t">' + esc(b.t) + '</span><span class="tg" aria-hidden="true">+</span></button>' +
+      '<div class="pbody" id="pb-' + n + '"' + (on ? '' : ' hidden') + '><p class="d">' + esc(b.d) + '</p><p class="h">' + esc(b.h) + '</p>' +
+      '<ul>' + b.k.map(k => '<li>' + esc(k) + '</li>').join('') + '</ul><a href="#contact">Start a project <i aria-hidden="true">→</i></a></div></div>';
+  }).join('');
+}
+$('filters').addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (b) { cat = b.dataset.c; drawBuilds(); } });
+$('grid').addEventListener('click', e => {
+  const b = e.target.closest('.panel>button');
+  if (!b) return;
+  const n = +b.dataset.n, now = !open.has(n);
+  now ? open.add(n) : open.delete(n);
+  b.setAttribute('aria-expanded', now);
+  $('pb-' + n).hidden = !now;
+});
+drawBuilds();
+addEventListener('claude:export', e => e.detail.setRows('#grid', builds.map(b => ({Category:b.c, Build:b.t, Description:b.d, 'Shopify tech':b.k.join(', '), 'How we build it':b.h}))));
+
+/* ---------- draggable stickers ---------- */
+document.querySelectorAll('.stk').forEach(el => {
+  let sx = 0, sy = 0, ox = 0, oy = 0, moved = false, down = false;
+  el.addEventListener('pointerdown', e => {
+    if (matchMedia('(max-width:760px)').matches) return;
+    down = true; moved = false; sx = e.clientX; sy = e.clientY;
+    el.setPointerCapture(e.pointerId); el.style.zIndex = 3;
+  });
+  el.addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) + Math.abs(dy) > 5) moved = true;
+    el.style.transform = 'translate(' + (ox + dx) + 'px,' + (oy + dy) + 'px) rotate(' + Math.max(-8, Math.min(8, dx / 12)) + 'deg)';
+  });
+  el.addEventListener('pointerup', e => {
+    if (!down) return;
+    down = false;
+    ox += e.clientX - sx; oy += e.clientY - sy;
+    el.style.transform = 'translate(' + ox + 'px,' + oy + 'px)';
+  });
+  el.addEventListener('click', e => {
+    if (moved) { e.preventDefault(); moved = false; return; }
+    cat = el.dataset.c; drawBuilds();
+    $('builds').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  });
+});
+
+/* ---------- ticker ---------- */
+$('tickbtn').addEventListener('click', () => {
+  const p = $('ticker').classList.toggle('paused');
+  $('tickbtn').textContent = p ? 'Play' : 'Pause';
+  $('tickbtn').setAttribute('aria-pressed', p);
+});
+
+/* ---------- reference hotspots ---------- */
+const spots = [
+  {x:95.7, y:2.5, t:'Regional expansion stores', d:'The country picker moves shoppers between separate US, Canada, Europe, UK and Australia stores, each with its own currency and languages.'},
+  {x:10, y:8.75, t:'Scheduled theme launch', d:'The holiday sale theme went live on a set date for Cyber Week, swapped in without downtime.'},
+  {x:76.7, y:8.75, t:'Predictive search', d:'Search suggests products as you type, across a catalogue of hundreds of variants.'},
+  {x:50, y:65.4, t:'Merchandised sections', d:'Banners and gift guides are theme sections the marketing team edits without a developer.'},
+  {x:37.7, y:84.9, t:'Custom promotion logic', d:'Buy 2 get 1 on power banks, plus a gift bag added automatically above a spend threshold.'}
+];
+let spot = 4;
+function drawSpots(){
+  $('spots').innerHTML = spots.map((s, i) => '<button class="spot" style="left:' + s.x + '%;top:' + s.y + '%" data-i="' + i + '" aria-pressed="' + (i === spot) + '" aria-label="' + esc(s.t) + '"></button>').join('');
+  $('spot-n').textContent = 'Capability ' + (spot + 1) + ' of ' + spots.length;
+  $('spot-t').textContent = spots[spot].t;
+  $('spot-d').textContent = spots[spot].d;
+}
+$('spots').addEventListener('click', e => { const b = e.target.closest('.spot'); if (b) { spot = +b.dataset.i; drawSpots(); } });
+$('sp-prev').addEventListener('click', () => { spot = (spot + spots.length - 1) % spots.length; drawSpots(); });
+$('sp-next').addEventListener('click', () => { spot = (spot + 1) % spots.length; drawSpots(); });
+drawSpots();
+
+/* ---------- code tabs ---------- */
+const samples = [
+  {id:'discount', tab:'Discount Function', file:'extensions/buy2get1/src/run.js',
+   h:'Promotion logic inside Shopify', p:'Shopify Functions run our code on Shopify’s servers at every cart change, so custom promotions are fast and hold through checkout.',
+   li:['Handles offers like buy 2 get 1 on a product type','Skips wholesale buyers, who get price lists instead','Merchandisers switch it on and off in the Shopify admin']},
+  {id:'checkout', tab:'Checkout extension', file:'extensions/gift-notice/src/Checkout.jsx',
+   h:'Your own blocks in checkout', p:'Checkout UI extensions add content and fields to checkout while keeping Shop Pay, upgrades and Shopify’s conversion work intact.',
+   li:['Placed with the checkout editor, no code changes to move it','The same approach covers gift messages, delivery dates and PO numbers','Upgrade-safe, unlike the old checkout.liquid edits']},
+  {id:'sap', tab:'Order to SAP', file:'services/sap-sync/orders.js',
+   h:'Orders into SAP within seconds', p:'Shopify sends a webhook for each order. We queue it and create the SAP sales order through SAP’s standard sales order API.',
+   li:['Retries when SAP is busy or down for maintenance','The webhook id prevents duplicate orders','A failed order raises an alert in Shopify Flow']}
+];
+let cur = 0;
+function drawCode(){
+  $('tabs').innerHTML = samples.map((s, i) => '<button role="tab" data-i="' + i + '" aria-selected="' + (i === cur) + '" tabindex="' + (i === cur ? 0 : -1) + '">' + esc(s.tab) + '</button>').join('');
+  const s = samples[cur];
+  $('fname').textContent = s.file;
+  $('codeview').textContent = $('src-' + s.id).textContent;
+  $('explain').innerHTML = '<h3>' + esc(s.h) + '</h3><p>' + esc(s.p) + '</p><ul>' + s.li.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+  $('copy').textContent = 'Copy';
+}
+$('tabs').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) { cur = +b.dataset.i; drawCode(); } });
+$('tabs').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  cur = (cur + (e.key === 'ArrowRight' ? 1 : samples.length - 1)) % samples.length;
+  drawCode(); $('tabs').children[cur].focus();
+});
+$('copy').addEventListener('click', () => {
+  const t = $('codeview').textContent;
+  const fallback = () => {
+    const r = document.createRange(); r.selectNodeContents($('codeview'));
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    $('copy').textContent = 'Selected';
+  };
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => { $('copy').textContent = 'Copied'; }, fallback);
+  else fallback();
+});
+drawCode();
+
+/* ---------- integration map ---------- */
+const flows = {
+  pim:{n:'The PIM', in:['SKUs and base product data from SAP'], out:['Descriptions, media and specs to Shopify','Translations for each market'], why:'Your content team edits once, and every store updates on publish.'},
+  hub:{n:'The integration layer', in:['Shopify webhooks: orders, customers, refunds','SAP changes: prices, stock, shipments','PIM publish events'], out:['Field mapping between systems','Retries with backoff and duplicate protection','Alerts in Shopify Flow when a sync fails'], why:'Sized for the order volume of your biggest sale day.'},
+  sap:{n:'SAP', in:['Orders and payments from Shopify, within seconds','Customers and B2B companies','Refunds and returns'], out:['SKUs to the PIM','Prices and B2B price lists to Shopify','Stock by warehouse and tracking numbers to Shopify'], why:'SAP stays the system of record for finance and inventory.'},
+  shop:{n:'Shopify', in:['Product content from the PIM','Prices, stock and tracking from SAP'], out:['Orders, customers and refunds to SAP'], why:'Shoppers always see current stock and the right price for their market.'}
+};
+function drawSys(k){
+  document.querySelectorAll('#systems .sys').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === k));
+  const f = flows[k];
+  $('sysinfo').innerHTML =
+    '<div style="--c:var(--p2)"><h3>' + esc(f.n) + ' receives</h3><ul>' + f.in.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' +
+    '<div style="--c:var(--p1)"><h3>' + esc(f.n) + ' sends</h3><ul>' + f.out.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' +
+    '<div style="--c:var(--p3)"><h3>Why it matters</h3><p class="why">' + esc(f.why) + '</p></div>';
+}
+$('systems').addEventListener('click', e => { const b = e.target.closest('.sys'); if (b) drawSys(b.dataset.s); });
+drawSys('sap');
+
+/* ---------- process ---------- */
+const steps = [
+  {t:'Discover', p:'Workshops on your SAP setup, PIM, markets and checkout rules.', o:'Scope and data-owner map'},
+  {t:'Architect', p:'Theme or headless, the integration platform, and which Functions to build.', o:'Solution design'},
+  {t:'Build', p:'Two-week sprints with a staging store you can click through.', o:'Working features each sprint'},
+  {t:'Load test', p:'End-to-end order tests with SAP and load tests sized for sale days.', o:'Test and load report'},
+  {t:'Launch', p:'A scheduled go-live, monitoring of every sync and a support retainer.', o:'Live store and runbook'}
+];
+$('steps').innerHTML = steps.map(s => '<div class="step"><h3>' + esc(s.t) + '</h3><p>' + esc(s.p) + '</p><span class="out">' + esc(s.o) + '</span></div>').join('');
+
+/* ---------- nav highlight ---------- */
+const navLinks = [...document.querySelectorAll('nav .links a')];
+const navObs = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) navLinks.forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + en.target.id));
+}), {rootMargin:'-45% 0px -50% 0px'});
+['reference','builds','code','integrations','process'].forEach(id => navObs.observe($(id)));
+}
+</script>
+</body>
+</html>
